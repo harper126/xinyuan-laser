@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鑫源激光 - 专业金属精密激光加工服务商</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; color: #4A4A4A; min-height: 100vh; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+    :root { --gold: #B8922A; --dark: #1A1A1A; --light-bg: #F8F6F2; --gray: #888; --light-gray: #E2D9C8; }
+    /* 动画关键帧 */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinR { to { transform: rotate(-360deg); } }
+    @keyframes beam { to { transform: translate(-50%,-50%) rotate(360deg); } }
+    @keyframes pulse { 0%,100%{opacity:.2;transform:scale(1);} 50%{opacity:1;transform:scale(1.2);} }
+    @keyframes glow { 0%,100%{opacity:.4;} 50%{opacity:1;} }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <!-- 导航栏 -->
+    <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; height: 68px; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--light-gray); box-shadow: none; transition: box-shadow .3s;">
+      <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">
+        <div style="width: 36px; height: 36px; background: var(--dark); clipPath: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: flex; align-items: center; justify-content: center; position: relative;">
+          <div style="width: 18px; height: 2px; background: var(--gold); box-shadow: 0 0 6px var(--gold);" />
+        </div>
+        <span style="font-family: serif; fontSize: 1.15rem; font-weight: 700; color: var(--dark);"><span style="color: var(--gold);">鑫</span>源激光</span>
+      </div>
+      <div style="display: flex; gap: 32px; align-items: center;">
+        <button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'});setActiveNav(this)" style="background: none; border: none; cursor: pointer; font-size: .88rem; color: var(--gold); font-family: inherit; letter-spacing: .05em; border-bottom: 1px solid var(--gold); padding-bottom: 2px; transition: color .2s, border-color .2s;">首页</button>
+        <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});setActiveNav(this)" style="background: none; border: none; cursor: pointer; font-size: .88rem; color: #555; font-family: inherit; letter-spacing: .05em; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: color .2s, border-color .2s;">服务</button>
+        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});setActiveNav(this)" style="background: none; border: none; cursor: pointer; font-size: .88rem; color: #555; font-family: inherit; letter-spacing: .05em; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: color .2s, border-color .2s;">关于我们</button>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background: var(--dark); color: #fff; border: none; cursor: pointer; padding: 9px 22px; font-size: .85rem; letter-spacing: .1em; font-family: inherit; border-radius: 2px; transition: background .3s ease;" onmouseenter="this.style.background=var(--gold)" onmouseleave="this.style.background=var(--dark)">获取报价</button>
+      </div>
+    </nav>
+
+    <!-- 首页英雄区 -->
+    <section id="home" style="min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-top: 68px; background: linear-gradient(135deg, #F8F6F2 0%, #EDE7D4 60%, #fff 100%); position: relative; overflow: hidden;">
+      <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(184,146,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(184,146,42,0.05) 1px, transparent 1px); backgroundSize: 60px 60px; z-index: 0;" />
+      <div style="padding: 80px 5vw 80px 8vw; position: relative; z-index: 1; opacity: 1; transform: none; transition: opacity .7s ease 0s, transform .7s ease 0s;">
+        <div style="display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: .85rem; letter-spacing: .1em; margin-bottom: 24px;">
+          <div style="width: 28px; height: 1px; background: var(--gold);" />
+          精密金属激光加工
+        </div>
+        <h1 style="font-family: serif; font-size: clamp(2.2rem,4vw,3.5rem); font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: 28px;">
+          专注毫⽶级精度<br />
+          <span style="color: var(--gold);">金属激光加工服务商</span>
+        </h1>
+        <p style="font-size: .97rem; line-height: 1.9; color: #666; max-width: 420px; margin-bottom: 40px;">
+          鑫源激光深耕精密金属加工领域，提供激光切割、钻孔、焊接及雕刻一站式解决方案，服务汽车、电子、航空及医疗等高端制造领域。
+        </p>
+        <div style="display: flex; gap: 14px; margin-bottom: 52px; flex-wrap: wrap;">
+          <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background: var(--dark); color: #fff; border: none; cursor: pointer; padding: 14px 34px; font-size: .9rem; letter-spacing: .1em; font-family: inherit; border-radius: 2px; transition: background .3s ease;" onmouseenter="this.style.background=var(--gold)" onmouseleave="this.style.background=var(--dark)">
+            ⽴即询价
+          </button>
+          <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" style="background: transparent; color: var(--dark); border: 1px solid var(--dark); cursor: pointer; padding: 14px 34px; font-size: .9rem; letter-spacing: .1em; font-family: inherit; border-radius: 2px; transition: all .3s ease;" onmouseenter="this.style.background=var(--dark);this.style.color='#fff'" onmouseleave="this.style.background='transparent';this.style.color=var(--dark)">
+            了解服务
+          </button>
+        </div>
+        <div style="display: flex; gap: 40px; padding-top: 36px; border-top: 1px solid rgba(0,0,0,0.08); flex-wrap: wrap; gap: 20px 40px;">
+          <div>
+            <div style="font-family: serif; font-size: 2.2rem; color: var(--dark); font-weight: 700;"><span style="color: var(--gold);">15+</span></div>
+            <div style="font-size: .76rem; color: #999; marginTop: 4px; letter-spacing: .05em;">年行业经验</div>
+          </div>
+          <div>
+            <div style="font-family: serif; font-size: 2.2rem; color: var(--dark); font-weight: 700;"><span style="color: var(--gold);">500+</span></div>
+            <div style="font-size: .76rem; color: #999; marginTop: 4px; letter-spacing: .05em;">服务客户</div>
+          </div>
+          <div>
+            <div style="font-family: serif; font-size: 2.2rem; color: var(--dark); font-weight: 700;"><span style="color: var(--gold);">0.01mm</span></div>
+            <div style="font-size: .76rem; color: #999; marginTop: 4px; letter-spacing: .05em;">加工精度</div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; padding: 0 5vw; opacity: 1; transform: none; transition: opacity .7s ease 0.2s, transform .7s ease 0.2s;">
+        <!-- 激光动画 -->
+        <div style="position: relative; width: 340px; height: 340px; max-width: 90%;">
+          <!-- 旋转圆环 -->
+          <div style="position: absolute; width: 340px; height: 340px; top: 0; left: 0; border-radius: 50%; border: 1px solid rgba(184,146,42,0.25); animation: spin 20s linear infinite;">
+            <div style="position: absolute; top: -5px; left: 50%; marginLeft: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 10px var(--gold), 0 0 20px var(--gold);" />
+          </div>
+          <div style="position: absolute; width: 255px; height: 255px; top: 42.5px; left: 42.5px; border-radius: 50%; border: 1px solid rgba(184,146,42,0.4); animation: spinR 16s linear infinite;">
+            <div style="position: absolute; top: -5px; left: 50%; marginLeft: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 10px var(--gold), 0 0 20px var(--gold);" />
+          </div>
+          <div style="position: absolute; width: 170px; height: 170px; top: 85px; left: 85px; border-radius: 50%; border: 1px solid rgba(184,146,42,0.55); animation: spin 12s linear infinite;">
+            <div style="position: absolute; top: -5px; left: 50%; marginLeft: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 10px var(--gold), 0 0 20px var(--gold);" />
+          </div>
+          <!-- 脉冲光点 -->
+          <div style="position: absolute; top: 10%; left: 20%; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 8px var(--gold); animation: pulse 2s ease-in-out 0s infinite;" />
+          <div style="position: absolute; top: 30%; left: 85%; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 8px var(--gold); animation: pulse 2s ease-in-out 0.4s infinite;" />
+          <div style="position: absolute; top: 80%; left: 10%; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 8px var(--gold); animation: pulse 2s ease-in-out 0.8s infinite;" />
+          <div style="position: absolute; top: 70%; left: 80%; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 8px var(--gold); animation: pulse 2s ease-in-out 1.2s infinite;" />
+          <div style="position: absolute; top: 50%; left: 5%; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); boxShadow: 0 0 8px var(--gold); animation: pulse 2s ease-in-out 1.6s infinite;" />
+          <!-- 中心发射器 -->
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 90px; height: 90px; background: var(--dark); clipPath: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: flex; align-items: center; justify-content: center;">
+            <div style="position: absolute; top: 50%; left: 50%; width: 3px; height: 120px; background: linear-gradient(to bottom, var(--gold), transparent); boxShadow: 0 0 6px var(--gold); animation: beam 3s linear infinite; transformOrigin: 50% 50%;" />
+            <span style="fontFamily: serif; color: var(--gold); font-size: 1.1rem; font-weight: 700; position: relative; z-index: 1;">鑫源</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务板块 -->
+    <section id="services" style="padding: 100px 8vw; background: var(--light-bg);">
+      <div style="margin-bottom: 56px; max-width: 720px; opacity: 1; transform: none; transition: opacity .7s ease 0s, transform .7s ease 0s;">
+        <div style="display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: .85rem; letter-spacing: .1em; margin-bottom: 16px;">
+          <div style="width: 24px; height: 1px; background: var(--gold);" />核心业务
+        </div>
+        <h2 style="font-family: serif; font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: 20px;">
+          专业金属激光加工服务
+        </h2>
+        <p style="font-size: .93rem; color: var(--gray); max-width: 480px; line-height: 1.8; font-weight: 300;">
+          聚焦金属精密加工场景，以高规格设备和资深技术团队，为客户提供高精度、高一致性的激光加工解决方案，满足高端制造的严苛要求。
+        </p>
+      </div>
+      <!-- 服务卡片 -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; background: transparent;">
+        <!-- 卡片1 激光切割 -->
+        <div style="background: #fff; padding: 42px 32px; position: relative; overflow: hidden; opacity: 1; transform: none; transition: opacity .6s ease 0s, transform .6s ease 0s, box-shadow .3s; box-shadow: none; cursor: default;" onmouseenter="this.style.boxShadow='0 8px 32px rgba(0,0,0,0.08)';this.querySelector('.num').style.color='var(--gold)';this.querySelector('.bar').style.transform='scaleX(1)'" onmouseleave="this.style.boxShadow='none';this.querySelector('.num').style.color='rgba(184,146,42,0.1)';this.querySelector('.bar').style.transform='scaleX(0)'">
+          <div class="bar" style="position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transformOrigin: left; transition: transform .4s ease;" />
+          <div class="num" style="font-family: serif; font-size: 3.5rem; color: rgba(184,146,42,0.1); margin-bottom: 16px; transition: color .3s ease;">01</div>
+          <div style="font-family: serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 12px;">激光切割</div>
+          <p style="font-size: .86rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 16px;">高功率光纤激光切割，适用于金属板材、不锈钢、铝合金等多种材质，切口平整无毛刺，加工精度高，效率快</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px; marginTop: 8px;">
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">金属加工</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">高功率</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">高精度</span>
+          </div>
+        </div>
+        <!-- 卡片2 精密激光钻孔 -->
+        <div style="background: #fff; padding: 42px 32px; position: relative; overflow: hidden; opacity: 1; transform: none; transition: opacity .6s ease 0.07s, transform .6s ease 0.07s, box-shadow .3s; box-shadow: none; cursor: default;" onmouseenter="this.style.boxShadow='0 8px 32px rgba(0,0,0,0.08)';this.querySelector('.num').style.color='var(--gold)';this.querySelector('.bar').style.transform='scaleX(1)'" onmouseleave="this.style.boxShadow='none';this.querySelector('.num').style.color='rgba(184,146,42,0.1)';this.querySelector('.bar').style.transform='scaleX(0)'">
+          <div class="bar" style="position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transformOrigin: left; transition: transform .4s ease;" />
+          <div class="num" style="font-family: serif; font-size: 3.5rem; color: rgba(184,146,42,0.1); margin-bottom: 16px; transition: color .3s ease;">02</div>
+          <div style="font-family: serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 12px;">精密激光钻孔</div>
+          <p style="font-size: .86rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 16px;">微孔加工精度高达0.01mm，广泛应用于PCB电路板、航空零件及医疗器械微孔加工，无接触式加工无变形</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px; marginTop: 8px;">
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">微孔加工</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">0.01mm精度</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">航空/医疗</span>
+          </div>
+        </div>
+        <!-- 卡片3 激光焊接 -->
+        <div style="background: #fff; padding: 42px 32px; position: relative; overflow: hidden; opacity: 1; transform: none; transition: opacity .6s ease 0.14s, transform .6s ease 0.14s, box-shadow .3s; box-shadow: none; cursor: default;" onmouseenter="this.style.boxShadow='0 8px 32px rgba(0,0,0,0.08)';this.querySelector('.num').style.color='var(--gold)';this.querySelector('.bar').style.transform='scaleX(1)'" onmouseleave="this.style.boxShadow='none';this.querySelector('.num').style.color='rgba(184,146,42,0.1)';this.querySelector('.bar').style.transform='scaleX(0)'">
+          <div class="bar" style="position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transformOrigin: left; transition: transform .4s ease;" />
+          <div class="num" style="font-family: serif; font-size: 3.5rem; color: rgba(184,146,42,0.1); margin-bottom: 16px; transition: color .3s ease;">03</div>
+          <div style="font-family: serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 12px;">激光焊接</div>
+          <p style="font-size: .86rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 16px;">热影响区小、焊缝精细，适用于精密零部件、薄壁结构件的连接，确保焊接强度与外观双重达标</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px; marginTop: 8px;">
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">精密焊接</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">薄壁件</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">热影响区小</span>
+          </div>
+        </div>
+        <!-- 卡片4 激光雕刻标记 -->
+        <div style="background: #fff; padding: 42px 32px; position: relative; overflow: hidden; opacity: 1; transform: none; transition: opacity .6s ease 0.21s, transform .6s ease 0.21s, box-shadow .3s; box-shadow: none; cursor: default;" onmouseenter="this.style.boxShadow='0 8px 32px rgba(0,0,0,0.08)';this.querySelector('.num').style.color='var(--gold)';this.querySelector('.bar').style.transform='scaleX(1)'" onmouseleave="this.style.boxShadow='none';this.querySelector('.num').style.color='rgba(184,146,42,0.1)';this.querySelector('.bar').style.transform='scaleX(0)'">
+          <div class="bar" style="position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transformOrigin: left; transition: transform .4s ease;" />
+          <div class="num" style="font-family: serif; font-size: 3.5rem; color: rgba(184,146,42,0.1); margin-bottom: 16px; transition: color .3s ease;">04</div>
+          <div style="font-family: serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 12px;">激光雕刻标记</div>
+          <p style="font-size: .86rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 16px;">永久性标记，不褪色、抗腐蚀，适用于产品追溯码、品牌LOGO、零部件标识，支持多种金属材质标记</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px; marginTop: 8px;">
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">永久标记</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">抗腐蚀</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">产品追溯</span>
+          </div>
+        </div>
+        <!-- 卡片5 定制化方案 -->
+        <div style="background: #fff; padding: 42px 32px; position: relative; overflow: hidden; opacity: 1; transform: none; transition: opacity .6s ease 0.28s, transform .6s ease 0.28s, box-shadow .3s; box-shadow: none; cursor: default;" onmouseenter="this.style.boxShadow='0 8px 32px rgba(0,0,0,0.08)';this.querySelector('.num').style.color='var(--gold)';this.querySelector('.bar').style.transform='scaleX(1)'" onmouseleave="this.style.boxShadow='none';this.querySelector('.num').style.color='rgba(184,146,42,0.1)';this.querySelector('.bar').style.transform='scaleX(0)'">
+          <div class="bar" style="position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transformOrigin: left; transition: transform .4s ease;" />
+          <div class="num" style="font-family: serif; font-size: 3.5rem; color: rgba(184,146,42,0.1); margin-bottom: 16px; transition: color .3s ease;">05</div>
+          <div style="font-family: serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); margin-bottom: 12px;">定制化方案</div>
+          <p style="font-size: .86rem; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 16px;">从图纸评审到交付验收，提供全流程技术支持。支持小批量打样及大批量量产，按需定制金属加工工艺</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 7px; marginTop: 8px;">
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">定制工艺</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">全流程支持</span>
+            <span style="font-size: .73rem; color: var(--gold); border: 1px solid rgba(184,146,42,0.3); padding: 2px 9px; border-radius: 2px; letter-spacing: .04em;">打样/量产</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我们板块 -->
+    <section id="about" style="padding: 100px 8vw; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; grid-template-columns: 1fr; gap: 48px; @media (min-width: 768px) { grid-template-columns: 1fr 1fr; }">
+      <div style="position: relative; height: 420px; max-width: 100%; opacity: 1; transform: none; transition: opacity .7s ease 0s, transform .7s ease 0s;">
+        <div style="position: absolute; top: 0; left: 0; width: 72%; height: 72%; background: var(--light-bg); border-radius: 2px;" />
+        <div style="position: absolute; bottom: 0; right: 0; width: 52%; height: 52%; background: var(--gold); opacity: 0.1; border-radius: 2px;" />
+        <div style="textAlign: center; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 1;">
+          <div style="font-family: serif; font-size: 4.5rem; color: var(--dark); opacity: 0.08; line-height: 1;">2009</div>
+          <div style="font-size: .75rem; color: #999; letter-spacing: .1em; marginTop: 8px;">ESTABLISHED</div>
+        </div>
+        <div style="position: absolute; bottom: 14%; left: -18px; z-index: 2; background: var(--gold); color: #fff; padding: 18px 24px; border-radius: 2px; left: 20px; @media (min-width: 768px) { left: -18px; }">
+          <div style="font-family: serif; font-size: 1.6rem; line-height: 1;">ISO</div>
+          <div style="font-size: .74rem; letter-spacing: .1em; marginTop: 4px;">9001 质量管理体系</div>
+        </div>
+        <div style="position: absolute; top: 15%; left: 20%; width: 35%; height: 35%; backgroundImage: repeating-linear-gradient(45deg, rgba(184,146,42,0.12) 0, rgba(184,146,42,0.12) 1px, transparent 1px, transparent 10px); backgroundSize: 12px 12px; z-index: 0;" />
+      </div>
+      <div style="opacity: 1; transform: none; transition: opacity .7s ease 0.15s, transform .7s ease 0.15s;">
+        <div style="display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: .85rem; letter-spacing: .1em; margin-bottom: 16px;">
+          <div style="width: 24px; height: 1px; background: var(--gold);" />关于鑫源
+        </div>
+        <h2 style="font-family: serif; font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: 24px;">
+          15年深耕，铸就金属精密加工标杆
+        </h2>
+        <p style="font-size: .93rem; color: var(--gray); line-height: 1.85; font-weight: 300; margin-bottom: 36px; max-width: 520px;">
+          鑫源激光成立于2009年，专注于高精度金属激光加工服务。凭借进口高端设备与15年行业经验，服务东南亚及国内多家知名制造企业，在汽车零部件、航空航天、医疗设备、电子元件等领域积累了丰富的工艺经验。
+        </p>
+        <!-- 核心优势 -->
+        <div style="display: flex; gap: 18px; margin-bottom: 24px; align-items: flex-start;">
+          <div style="width: 42px; height: 42px; flexShrink: 0; border: 1px solid var(--light-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem;">✓</div>
+          <div>
+            <div style="font-family: serif; font-size: .95rem; font-weight: 600; color: var(--dark); margin-bottom: 6px;">稳定品质保障</div>
+            <div style="font-size: .85rem; color: var(--gray); line-height: 1.75; font-weight: 300;">全程ISO 9001质量管理体系，每批次产品严格检测，不良率控制在0.1%以内</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 18px; margin-bottom: 24px; align-items: flex-start;">
+          <div style="width: 42px; height: 42px; flexShrink: 0; border: 1px solid var(--light-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem;">✓</div>
+          <div>
+            <div style="font-family: serif; font-size: .95rem; font-weight: 600; color: var(--dark); margin-bottom: 6px;">快速交货周期</div>
+            <div style="font-size: .85rem; color: var(--gray); line-height: 1.75; font-weight: 300;">打样最快24小时出件，量产订单提前排产，准时交货率超过98%</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 18px; margin-bottom: 24px; align-items: flex-start;">
+          <div style="width: 42px; height: 42px; flexShrink: 0; border: 1px solid var(--light-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem;">✓</div>
+          <div>
+            <div style="font-family: serif; font-size: .95rem; font-weight: 600; color: var(--dark); margin-bottom: 6px;">专业技术团队</div>
+            <div style="font-size: .85rem; color: var(--gray); line-height: 1.75; font-weight: 300;">30余名经验丰富的激光加工工程师，提供从设计优化到工艺选型的全程咨询</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系询价板块 -->
+    <section id="contact" style="padding: 100px 8vw; background: var(--dark); color: #fff;">
+      <div style="max-width: 720px; opacity: 1; transform: none; transition: opacity .7s ease 0s, transform .7s ease 0s;">
+        <div style="display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: .85rem; letter-spacing: .1em; margin-bottom: 16px;">
+          <div style="width: 24px; height: 1px; background: var(--gold);" />联系我们
+        </div>
+        <h2 style="font-family: serif; font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 20px;">
+          提交您的需求，即刻获取定制报价
+        </h2>
+        <p style="font-size: .93rem; color: rgba(255,255,255,.45); max-width: 440px; line-height: 1.8; font-weight: 300;">
+          告诉我们您的金属加工需求，专业工程师将在24小时内联系您并提供详细报价与工艺方案。
+        </p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 72px; marginTop: 56px; grid-template-columns: 1fr; gap: 48px; @media (min-width: 768px) { grid-template-columns: 1fr 1fr; gap: 72px; }">
+        <!-- 联系信息 -->
+        <div style="display: flex; flex-direction: column; gap: 28px; opacity: 1; transform: none; transition: opacity .7s ease 0.1s, transform .7s ease 0.1s;">
+          <div style="display: flex; gap: 18px; align-items: flex-start;">
+            <div style="width: 42px; height: 42px; flexShrink: 0; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem;">📞</div>
+            <div>
+              <div style="font-size: .76rem; color: rgba(255,255,255,.4); letter-spacing: .1em; margin-bottom: 4px;">联系电话</div>
+              <div style="font-size: .93rem; color: #fff; font-weight: 300;">+86 173 9804 7286</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 18px; align-items: flex-start;">
+            <div style="width: 42px; height: 42px; flexShrink: 0; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem;">📧</div>
+            <div>
+              <div style="font-size: .76rem; color: rgba(255,255,255,.4); letter-spacing: .1em; margin-bottom: 4px;">电子邮件</div>
+              <div style="font-size: .93rem; color: #fff; font-weight: 300;">17398047286@163.com</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 18px; align-items: flex-start;">
+            <div style="width: 42px; height: 42px; flexShrink: 0; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem;">📍</div>
+            <div>
+              <div style="font-size: .76rem; color: rgba(255,255,255,.4); letter-spacing: .1em; margin-bottom: 4px;">地址</div>
+              <div style="font-size: .93rem; color: #fff; font-weight: 300;">浙江省杭州市临安区创新街8号</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 18px; align-items: flex-start;">
+            <div style="width: 42px; height: 42px; flexShrink: 0; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem;">⏰</div>
+            <div>
+              <div style="font-size: .76rem; color: rgba(255,255,255,.4); letter-spacing: .1em; margin-bottom: 4px;">工作时间</div>
+              <div style="font-size: .93rem; color: #fff; font-weight: 300;">周一至周六 8:30 - 17:30</div>
+            </div>
+          </div>
+        </div>
+        <!-- 询价表单 -->
+        <div style="display: flex; flex-direction: column; gap: 14px; opacity: 1; transform: none; transition: opacity .7s ease 0.2s, transform .7s ease 0.2s;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; grid-template-columns: 1fr; gap: 14px; @media (min-width: 480px) { grid-template-columns: 1fr 1fr; }">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: .76rem; color: rgba(255,255,255,.45); letter-spacing: .05em;">您的姓名</label>
+              <input placeholder="张先生 / Ms. Lee" style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); color: #fff; padding: 11px 14px; font-size: .88rem; outline: none; border-radius: 2px; font-family: inherit; transition: border .3s ease;" onfocus="this.style.border='1px solid var(--gold)'" onblur="this.style.border='1px solid rgba(255,255,255,.15)'">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: .76rem; color: rgba(255,255,255,.45); letter-spacing: .05em;">联系电话</label>
+              <input placeholder="+65 / +86" style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); color: #fff; padding: 11px 14px; font-size: .88rem; outline: none; border-radius: 2px; font-family: inherit; transition: border .3s ease;" onfocus="this.style.border='1px solid var(--gold)'" onblur="this.style.border='1px solid rgba(255,255,255,.15)'">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: .76rem; color: rgba(255,255,255,.45); letter-spacing: .05em;">服务类型</label>
+            <select style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); color: #fff; padding: 11px 14px; font-size: .88rem; outline: none; border-radius: 2px; font-family: inherit; cursor: pointer;">
+              <option style="background: var(--dark); color: rgba(255,255,255,.6);">请选择服务类型</option>
+              <option style="background: var(--dark); color: #fff;">激光切割</option>
+              <option style="background: var(--dark); color: #fff;">精密激光钻孔</option>
+              <option style="background: var(--dark); color: #fff;">激光焊接</option>
+              <option style="background: var(--dark); color: #fff;">激光雕刻标记</option>
+              <option style="background: var(--dark); color: #fff;">定制方案</option>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: .76rem; color: rgba(255,255,255,.45); letter-spacing: .05em;">需求描述</label>
+            <textarea placeholder="请描述金属材料、尺寸、精度要求、数量及交期等信息…" rows="4" style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); color: #fff; padding: 11px 14px; font-size: .88rem; outline: none; border-radius: 2px; font-family: inherit; resize: vertical; min-height: 120px;"></textarea>
+          </div>
+          <button onclick="this.innerHTML='✓ 已发送,我们将尽快联系您';this.style.background='#2d6a4f';this.disabled=true" style="background: var(--gold); color: #fff; border: none; cursor: pointer; padding: 14px 36px; font-size: .9rem; letter-spacing: .12em; font-family: inherit; border-radius: 2px; alignSelf: flex-start; marginTop: 6px; transition: background .3s;">
+            发送询价 ￫
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer style="background: #111; color: rgba(255,255,255,.35); padding: 28px 8vw; display: flex; justify-content: space-between; align-items: center; font-size: .8rem; letter-spacing: .04em; border-top: 1px solid rgba(255,255,255,.05); flex-direction: column; gap: 16px; text-align: center; @media (min-width: 480px) { flex-direction: row; text-align: left; }">
+      <span style="font-family: serif; color: rgba(255,255,255,.55); font-size: .95rem;"><span style="color: var(--gold);">鑫</span>源激光科技</span>
+      <span>© 2024 鑫源激光 · 金属精密加工 · 品质之选</span>
+    </footer>
+  </div>
+
+  <script>
+    // 导航栏滚动样式变化
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      nav.style.boxShadow = window.scrollY > 30 ? '0 2px 20px rgba(0,0,0,0.07)' : 'none';
+    });
+    // 导航栏激活状态
+    function setActiveNav(btn) {
+      const allBtns = document.querySelectorAll('nav button');
+      allBtns.forEach(b => {
+        b.style.color = '#555';
+        b.style.borderBottom = '1px solid transparent';
+      });
+      btn.style.color = 'var(--gold)';
+      btn.style.borderBottom = '1px solid var(--gold)';
+    }
+    // 滚动渐入（简化版，保证效果）
+    const fadeElements = document.querySelectorAll('#root > section > div');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'none';
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
